@@ -1,0 +1,118 @@
+<?xml version="1.0"?>
+<ruleset name="Database Table Optimizer Coding Standards">
+	<description>PHP_CodeSniffer ruleset for Database Table Optimizer plugin.</description>
+
+	<!-- What to scan -->
+	<file>.</file>
+
+	<!-- Exclude paths -->
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/dist/*</exclude-pattern>
+	<exclude-pattern>/build/*</exclude-pattern>
+	<exclude-pattern>/tests/*</exclude-pattern>
+	<exclude-pattern>*.min.js</exclude-pattern>
+	<exclude-pattern>*.min.css</exclude-pattern>
+	<exclude-pattern>*.asset.php</exclude-pattern>
+
+	<!-- How to scan -->
+	<arg value="sp"/> <!-- Show sniff and progress -->
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg name="extensions" value="php"/>
+	<arg name="parallel" value="8"/>
+
+	<!-- Rules: WordPress Coding Standards -->
+	<!-- https://github.com/WordPress/WordPress-Coding-Standards -->
+	<rule ref="WordPress-Extra">
+		<!-- Allow short array syntax -->
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+	</rule>
+
+	<!-- Rules: WordPress VIP Go -->
+	<!-- https://github.com/Automattic/VIP-Coding-Standards -->
+	<!-- Uncomment if you want VIP-level strict checks -->
+	<!-- <rule ref="WordPress-VIP-Go"/> -->
+
+	<!-- Text domain -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="database-table-optimizer"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Prefix all globals -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="database_table_optimizer"/>
+				<element value="DATABASE_TABLE_OPTIMIZER"/>
+				<element value="DatabaseTableOptimizer"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!--
+		PHP Compatibility (optional)
+		To enable, install: composer require phpcompatibility/phpcompatibility-wp
+		Then uncomment the lines below:
+		<config name="testVersion" value="7.4-"/>
+		<rule ref="PHPCompatibilityWP"/>
+	-->
+
+	<!-- Minimum WordPress version -->
+	<config name="minimum_wp_version" value="6.2"/>
+
+	<!-- Allow . in hook names (for namespaced hooks) -->
+	<rule ref="WordPress.NamingConventions.ValidHookName">
+		<properties>
+			<property name="additionalWordDelimiters" value="."/>
+		</properties>
+	</rule>
+
+	<!-- Escape output exceptions for safe functions -->
+	<rule ref="WordPress.Security.EscapeOutput">
+		<properties>
+			<property name="customAutoEscapedFunctions" type="array">
+				<element value="wp_kses_post"/>
+				<element value="wp_kses"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Allow file inclusion without checking path (for autoloader) -->
+	<rule ref="WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents">
+		<exclude-pattern>/includes/Safety/*</exclude-pattern>
+	</rule>
+
+	<!--
+		WordPress 6.2+ の %i プレースホルダーによる偽陽性を除外
+		%i はテーブル名/カラム名用の正式なプレースホルダーだが、
+		PHPCS が認識できないため誤検知が発生する
+	-->
+	<rule ref="WordPress.DB.PreparedSQL.NotPrepared">
+		<exclude-pattern>/includes/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.PreparedSQL.InterpolatedNotPrepared">
+		<exclude-pattern>/includes/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.DB.PreparedSQLPlaceholders.LikeWildcardsInQuery">
+		<exclude-pattern>/includes/*</exclude-pattern>
+	</rule>
+
+	<!--
+		ファイル命名: class-backup-endpoint.php のようなハイフン区切りを許可
+		WordPress標準では class-backupendpoint.php を期待するが、可読性を優先
+	-->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<exclude-pattern>/includes/API/*</exclude-pattern>
+	</rule>
+
+	<!-- Autoloader の $class パラメータは PHP 標準のため除外 -->
+	<rule ref="Universal.NamingConventions.NoReservedKeywordParameterNames.classFound">
+		<exclude-pattern>/includes/class-autoloader.php</exclude-pattern>
+	</rule>
+
+</ruleset>

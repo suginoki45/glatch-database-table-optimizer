@@ -1,0 +1,32 @@
+# Dependencies
+vendor/
+node_modules/
+
+# Build output
+build/
+dist/
+
+# Composer
+composer.lock
+
+# npm
+package-lock.json
+
+# WordPress
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Test coverage
+tests/coverage/
+
+# PHPUnit
+.phpunit.result.cache

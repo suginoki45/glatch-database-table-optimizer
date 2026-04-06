@@ -1,0 +1,36 @@
+# Hidden files (all)
+.*
+
+# Development files
+node_modules/
+src/
+tests/
+vendor/
+
+# AI instruction directories
+.claude/
+
+# Config files
+phpunit.xml
+phpunit.xml.dist
+composer.json
+composer.lock
+package.json
+package-lock.json
+
+# Build tools
+webpack.config.js
+babel.config.js
+
+# Documentation (non-essential)
+RELEASE_PLAN.md
+CLAUDE.md
+仕様書.md
+
+# Build artifacts
+dist/
+
+# Other
+*.log
+*.cache
+Thumbs.db

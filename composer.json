@@ -1,0 +1,41 @@
+{
+	"name": "glatch/glatch-database-table-optimizer",
+	"description": "WordPress Glatch Database Table Optimizer Plugin",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"authors": [
+		{
+			"name": "Glatch"
+		}
+	],
+	"require": {
+		"php": ">=7.4"
+	},
+	"require-dev": {
+		"phpunit/phpunit": "^9.0",
+		"wp-coding-standards/wpcs": "^3.0",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+	},
+	"autoload": {
+		"psr-4": {
+			"GlatchDatabaseTableOptimizer\\": "includes/"
+		}
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true
+		}
+	},
+	"autoload-dev": {
+		"psr-4": {
+			"GlatchDatabaseTableOptimizer\\Tests\\": "tests/php/"
+		}
+	},
+	"scripts": {
+		"phpcs": "phpcs",
+		"phpcbf": "phpcbf",
+		"test": "phpunit",
+		"test:unit": "phpunit --testsuite Unit",
+		"test:integration": "phpunit --testsuite Integration"
+	}
+}
