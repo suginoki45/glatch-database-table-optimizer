@@ -38,7 +38,7 @@
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
-				<element value="database-table-optimizer"/>
+				<element value="glatch-database-table-optimizer"/>
 			</property>
 		</properties>
 	</rule>
@@ -47,9 +47,11 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="database_table_optimizer"/>
-				<element value="DATABASE_TABLE_OPTIMIZER"/>
-				<element value="DatabaseTableOptimizer"/>
+				<element value="glatch_database_table_optimizer"/>
+				<element value="GLATCH_DATABASE_TABLE_OPTIMIZER"/>
+				<element value="GlatchDatabaseTableOptimizer"/>
+				<element value="gdto"/>
+				<element value="GDTO"/>
 			</property>
 		</properties>
 	</rule>

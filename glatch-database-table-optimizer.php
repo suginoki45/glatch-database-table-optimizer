@@ -29,8 +29,7 @@ define( 'GLATCH_DATABASE_TABLE_OPTIMIZER_PLUGIN_DIR', plugin_dir_path( __FILE__ 
 define( 'GLATCH_DATABASE_TABLE_OPTIMIZER_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'GLATCH_DATABASE_TABLE_OPTIMIZER_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 
-// 後方互換性のための短い定数名（非推奨）
-// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
+// 短い定数名（エイリアス）
 if ( ! defined( 'GDTO_VERSION' ) ) {
 	define( 'GDTO_VERSION', GLATCH_DATABASE_TABLE_OPTIMIZER_VERSION );
 }
@@ -46,7 +45,6 @@ if ( ! defined( 'GDTO_PLUGIN_URL' ) ) {
 if ( ! defined( 'GDTO_PLUGIN_BASENAME' ) ) {
 	define( 'GDTO_PLUGIN_BASENAME', GLATCH_DATABASE_TABLE_OPTIMIZER_PLUGIN_BASENAME );
 }
-// phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
 
 // オートローダーの読み込み
 require_once GLATCH_DATABASE_TABLE_OPTIMIZER_PLUGIN_DIR . 'includes/class-autoloader.php';

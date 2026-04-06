@@ -16,9 +16,9 @@ delete_option( 'gdto_settings' );
 delete_option( 'gdto_backups' );
 
 // Capabilitiesを削除
-$database_table_optimizer_admin_role = get_role( 'administrator' );
-if ( $database_table_optimizer_admin_role ) {
-	$database_table_optimizer_admin_role->remove_cap( 'manage_gdto_settings' );
+$gdto_admin_role = get_role( 'administrator' );
+if ( $gdto_admin_role ) {
+	$gdto_admin_role->remove_cap( 'manage_gdto_settings' );
 }
 
 // カスタムテーブルを削除
