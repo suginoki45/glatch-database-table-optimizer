@@ -315,6 +315,12 @@ $logs = $logger->get_logs(50, 0, 'transients');
 $count = $logger->get_count('transients');
 ```
 
+## 開発
+
+ソースコードはGitHubで公開・管理しています。
+
+https://github.com/suginoki45/glatch-database-table-optimizer
+
 ## ライセンス
 
 GPL v2 or later
