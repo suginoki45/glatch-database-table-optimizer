@@ -1,5 +1,5 @@
 === Glatch Database Table Optimizer ===
-Contributors: glatch
+Contributors: suginoki45
 Tags: database, optimization, cleanup, transients, revisions
 Requires at least: 6.2
 Tested up to: 6.9
@@ -74,6 +74,12 @@ It depends on your site's update frequency, but we recommend running it about on
 * Transient cleanup functionality
 * Revision management functionality
 * React-based admin UI
+
+== Source Code ==
+
+This plugin uses React (JSX) and is built with @wordpress/scripts (webpack). The uncompressed source code is publicly available on GitHub:
+
+https://github.com/suginoki45/glatch-database-table-optimizer
 
 == Upgrade Notice ==
 
