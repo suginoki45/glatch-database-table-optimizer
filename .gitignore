@@ -30,3 +30,6 @@ tests/coverage/
 
 # PHPUnit
 .phpunit.result.cache
+
+# Docs (private)
+仕様書.md
